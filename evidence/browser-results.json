@@ -1,0 +1,118 @@
+{
+  "started": "2026-12-01T17:44:49.760Z",
+  "url": "/pages-extraction/",
+  "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "checks": [
+    {
+      "name": "Subpath entry and bundled resources",
+      "result": "pass"
+    },
+    {
+      "name": "Idle animation-frame baseline before motor drive",
+      "result": "pass"
+    },
+    {
+      "name": "High gear, 90 RPM, 22.68 km/h and 12 N·m",
+      "result": "pass"
+    },
+    {
+      "name": "Measured frame delivery while the bicycle is driven",
+      "result": "pass"
+    },
+    {
+      "name": "Stationary gear shift retains cadence and changes torque",
+      "result": "pass"
+    },
+    {
+      "name": "Single revolution, pause, preserved configuration across learning depths",
+      "result": "pass"
+    },
+    {
+      "name": "Inspection view freezes motion and reassembly preserves turns",
+      "result": "pass"
+    },
+    {
+      "name": "Keyboard step and output displacement counter",
+      "result": "pass"
+    },
+    {
+      "name": "20/40 pair passes 8 N·m and 30 RPM",
+      "result": "pass"
+    },
+    {
+      "name": "Reverse and loss balance on running gear bench",
+      "result": "pass"
+    },
+    {
+      "name": "All train layouts and changing teeth",
+      "result": "pass"
+    },
+    {
+      "name": "Four paired conditions and power from complementary constraints",
+      "result": "pass"
+    },
+    {
+      "name": "Steady climb fixed-speed gear change",
+      "result": "pass"
+    },
+    {
+      "name": "Notebook snapshot, apparatus reset, persistence and CSV control",
+      "result": "pass"
+    },
+    {
+      "name": "Small-window layout keeps controls in bounds",
+      "result": "pass"
+    },
+    {
+      "name": "Service worker active and complete offline shell",
+      "result": "pass"
+    }
+  ],
+  "performance": {
+    "median_draw_ms": 7.3,
+    "p95_draw_ms": 66.2,
+    "samples": 120,
+    "elapsed_ms": 23994.7,
+    "mean_fps": 5,
+    "median_frame_ms": 200,
+    "p95_frame_ms": 200.1,
+    "max_frame_ms": 216.6,
+    "canvas": [
+      920,
+      392
+    ],
+    "viewport": [
+      1316,
+      700
+    ],
+    "renderer": "Software 3D",
+    "quality": "Balanced",
+    "petals": false
+  },
+  "resources": [
+    "/pages-extraction/release-db0b865a6648/style.css",
+    "/pages-extraction/release-db0b865a6648/src/app.js",
+    "/pages-extraction/release-db0b865a6648/src/physics.js",
+    "/pages-extraction/release-db0b865a6648/src/learning.js",
+    "/pages-extraction/release-db0b865a6648/src/diagrams.js",
+    "/pages-extraction/release-db0b865a6648/src/icons.js",
+    "/pages-extraction/release-db0b865a6648/src/render.js",
+    "/pages-extraction/release-db0b865a6648/src/records.js",
+    "/pages-extraction/release-db0b865a6648/vendor/three/three.module.min.js",
+    "/pages-extraction/release-db0b865a6648/src/bicycle.js",
+    "/pages-extraction/release-db0b865a6648/src/softwareRenderer.js",
+    "/pages-extraction/release-db0b865a6648/src/gears.js",
+    "/pages-extraction/release-db0b865a6648/src/workshop.js",
+    "/pages-extraction/release-db0b865a6648/src/chain.js",
+    "/pages-extraction/release-db0b865a6648/src/workshopBackdrop.js"
+  ],
+  "renderer": "Software 3D",
+  "release": "release-db0b865a6648",
+  "idle_baseline_fps": 36.74,
+  "cache": {
+    "scope": "http://127.0.0.1:4173/pages-extraction/",
+    "entries": 21,
+    "revision": "db0b865a6648"
+  },
+  "finished": "2026-12-01T17:45:20.450Z"
+}

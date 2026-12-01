@@ -1,0 +1,2 @@
+The preview /transmission-release/ directory was temporarily moved outside the served tree. A normal reload opened the studio from its installed service-worker cache. One turn and Telemetry gave:
+Input 1 rev · Output 2 rev · 0.406 m chain advance

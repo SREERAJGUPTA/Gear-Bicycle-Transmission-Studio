@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f6ef"><meta name="description" content="A hands-on bicycle and gear transmission laboratory from Sakura Atelier."><title>Gear &amp; Bicycle Transmission Studio · Sakura Atelier</title><link rel="icon" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./release-db0b865a6648/style.css"><script type="importmap">{"imports":{"three":"./release-db0b865a6648/vendor/three/three.module.min.js"}}</script></head>
+<body><a class="skip" href="#apparatus">Go to apparatus</a>
+<header><div class="shell brandrow"><a href="#bike" class="identity" aria-label="Sakura Atelier bicycle exhibit"><span id="blossom"></span><span><strong>Sakura Atelier</strong><small>THE MECHANICS WORKSHOP</small></span></a>
+<div class="head-actions"><button id="notebookTop"></button><button class="iconbutton" aria-label="Fullscreen presentation" title="Fullscreen presentation" id="fullscreen"></button></div></div></header>
+<nav class="shell exhibits" aria-label="Exhibits" id="exhibits"></nav>
+<main class="shell" id="apparatus"><div class="titlebar"><div><div class="overline"><span class="line"></span> MECHANICS LABORATORY</div><h1 id="title"></h1></div>
+<label class="path-label">Learning depth<select id="depth"><option value="foundation">Grade 9 · Foundation</option><option value="advanced">Grade 10 · Advanced</option><option value="teacher">Teacher · Mechanics</option></select></label></div>
+<div class="bench"><section class="viewer" aria-label="Interactive apparatus">
+<div class="stage" id="stage"><canvas aria-label="Interactive three-dimensional mechanism. Use the playback controls below as a keyboard alternative." tabindex="0"></canvas><div class="vector" hidden></div><div class="annotation" hidden></div><div class="stagebadge"><i></i><span id="stageStatus">Manual drive</span></div><div class="viewtools"><label id="cameraWrap"><span id="cameraIcon"></span><select aria-label="Camera view" id="camera"></select></label></div><div class="stageHint" id="stageHint"></div></div>
+<div class="transport"><button class="primary" id="motor"></button><button id="turn"></button><button id="step" title="Advance by 15 degrees"></button><select id="rate" aria-label="Playback speed"><option value="1">1× speed</option><option value=".5">½× speed</option><option value=".25">¼× speed</option></select><button id="reset" class="iconbutton" aria-label="Reset current apparatus" title="Reset current apparatus"></button></div>
+</section><aside class="controls" id="controls" aria-label="Apparatus controls"></aside></div>
+<section id="measurements" aria-label="Live instruments"><div class="sectionline"><h2>Live instruments</h2><span id="readstatus"></span></div><div class="instruments" id="instruments"></div></section>
+<section class="studyarea"><div id="studyTabs" class="studyTabs" aria-label="Study tools"></div><div id="studyContent" class="studyContent"></div></section>
+<footer><span>Sakura Atelier</span><span>Gear &amp; Bicycle Transmission Studio</span></footer>
+</main><div class="toast" role="status" id="toast"></div><script type="module" src="./release-db0b865a6648/src/app.js"></script></body></html>

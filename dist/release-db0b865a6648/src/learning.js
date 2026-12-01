@@ -1,0 +1,37 @@
+export const parts={
+ pedal:['Pedal','Apply a tangential equivalent force through this platform. The model uses a 170 mm crank.'],
+ crank:['Crank arm','The crank is a lever about the bottom bracket. A perpendicular pedal force produces torque F × 0.170 m.'],
+ bracket:['Bottom bracket','Bearings support the crankshaft in the frame and allow it to turn.'],
+ chainring:['Front chainring','Each full crank turn carries one chain pitch per front tooth past a fixed point.'],
+ chain:['Roller chain','Pins join alternating inner and outer plates. The two straight runs move in opposite linear directions around one loop.'],
+ sprocket:['Selected rear sprocket','A smaller rear sprocket needs fewer passing links per revolution. It turns faster for the same crank cadence.'],
+ cassette:['Rear cassette','Each sprocket is an indexed gear choice. Shift at rest to start a fresh turn count.'],
+ hub:['Rear hub','In the engaged model, one rear sprocket turn drives one wheel turn.'],
+ wheel:['Rear wheel','Each wheel turn corresponds to 2.10 m of theoretical road travel with no slip.'],
+ freewheel:['Freewheel','During forward drive the clutch engages. On a real coasting bicycle the wheel can overrun the cassette while the pedals stand still. This exhibit models engaged forward drive.'],
+ derailleur:['Derailleur','The guide pulley aligns the chain to its selected sprocket. The sprung cage takes up the change in return-run length.'],
+ driver:['Driver gear','Turn the crank or drag the input rim. At the pitch circle, its circumferential speed matches its neighbour.'],
+ driven:['Driven gear','Each external mesh reverses the sense of rotation. Count the turns of the output marker.'],
+ shaft:['Shaft','A shaft carries rotation between connected components. Coaxial compound gears share angular velocity.'],
+ teeth:['Gear teeth','A 20° involute working flank transfers load to the mating tooth.'],
+ pitch:['Pitch circle','The two pitch circles touch at the pitch point. Their radii are proportional to their tooth counts.'],
+ centre:['Centre of rotation','Each gear rotates about its own fixed shaft.'],
+ contact:['Contact region','The normal tooth force acts along the line of action. Its tangential component produces torque about each shaft.'],
+ handle:['Crank handle','Turn this handle to move the driver and observe the output.'],
+};
+export const lessons=[
+ {name:'Make the output faster',ex:'gear',ask:'Can one clockwise input turn produce more than one output turn?',condition:'Choose a driver and driven gear, then use One turn.',hint:'Try more teeth on the driver.',why:'Each driver tooth advances one driven tooth. A smaller output gear completes its revolution first.',check:(s)=>Math.abs(s.input)>=6.28&&Math.abs(s.output)>Math.abs(s.input)},
+ {name:'Double the torque',ex:'gear',ask:'How can 4 N·m at the crank produce 8 N·m at the output?',condition:'Use ideal efficiency and an input torque of 4 N·m. Turn the driver.',hint:'The output pitch radius should be twice the input pitch radius.',why:'Equal tangential contact forces act at different radii. Doubling the radius doubles torque and halves speed.',check:s=>s.b===2*s.a&&s.efficiency===1&&s.torque===4&&s.input!==0},
+ {name:'Insert an idler',ex:'train',ask:'Can the final gear follow the driver’s direction?',condition:'Select an idler train. Make a turn, change only B and repeat.',hint:'Count the number of external meshes.',why:'Two reversals restore the input direction. B appears in both stage ratios and cancels.',check:s=>s.layout==='idler'&&s.input*s.output>0},
+ {name:'Build a sixfold reduction',ex:'train',ask:'Can the output turn one sixth of a revolution for each input turn?',condition:'Set up a compound train. Use one full input turn.',hint:'Use 20 driving 40, then 20 driving 60.',why:'The intermediate gears share one shaft. The stage reductions multiply to 2 × 3 = 6.',check:s=>s.layout==='compound'&&Math.abs(s.a/s.b*s.c/s.d-1/6)<1e-9&&Math.abs(s.input)>=6.28},
+ {name:'Find a climbing gear',ex:'hill',ask:'Which rear sprocket gives a smaller required pedal force?',condition:'At 6% grade, hold road speed and rider mass fixed. Compare 16 and 32 rear teeth.',hint:'Try the larger rear sprocket at the same road speed.',why:'Low gearing reduces crank torque and raises cadence. The same climb still requires Mgh of gravitational energy.',check:s=>s.grade===6&&s.rear===32},
+ {name:'Hold road speed constant',ex:'bike',ask:'How does cadence change when both bicycles travel at 22.68 km/h?',condition:'Open Compare, choose Target road speed, and compare 32/32 with 32/16.',hint:'The wheel speed is fixed by circumference and road speed.',why:'At G = 1 the crank needs 180 RPM. At G = 2 it needs 90 RPM for the same 180 wheel RPM.',check:(_s,u)=>u.compare.mode==='speed'&&u.compare.value===22.68&&u.compare.A.front===32&&u.compare.B.front===32&&u.compare.A.rear===32&&u.compare.B.rear===16},
+ {name:'Balance work over a turn',ex:'bike',ask:'Does a fast wheel receive more work per crank revolution?',condition:'Use ideal efficiency, reset the trial, and turn exactly once.',hint:'Compare cumulative input and output in the work graph.',why:'Output torque decreases in the same proportion that angular travel increases. W = τθ in the constant-torque model.',check:s=>s.efficiency===1&&Math.abs(s.input-2*Math.PI)<1e-6&&Math.abs(s.workIn-s.workOut)<1e-6},
+ {name:'Account for transmission loss',ex:'gear',ask:'Where does the remaining input power go at 90% efficiency?',condition:'Select 90% efficiency in Drive settings. Run the motor and open Telemetry.',hint:'Input power minus useful output power equals the modeled loss.',why:'The prescribed loss represents dissipated power. Efficiency scales the delivered torque while the speed ratio stays fixed.',check:s=>s.efficiency===.9&&s.workIn>s.workOut&&s.workIn>0}
+];
+export const stories={
+ bike:['How can the same cyclist travel at two speeds?','Run the motor at 90 RPM. Try 32 rear teeth, then 16, keeping the front chainring at 32. Watch the wheel and read the road speed.','An ordinary uncrossed chain drives both sprockets in the same direction. A smaller rear sprocket turns more often for the same passing chain length.','G = Nfront / Nrear  ·  wheel RPM = cadence × G  ·  τwheel = ητcrank / G'],
+ gear:['Which gear does more turning?','Use One turn and follow the brass index marks. A 20-tooth driver moves a 40-tooth output gear through half a turn in the opposite direction.','The driven gear rotates more slowly, but delivers greater torque. At the pitch point the tangential components of the two contact forces are equal and opposite.','i = Ndriven / Ndriver  ·  ωout = −ωin / i  ·  |τout| = ηi |τin|'],
+ train:['What changes on the intermediate shaft?','Use an idler, change its tooth count, and watch the end gears. Then switch to a compound train and inspect the shared shaft.','An idler changes spacing and reverses the sense at each mesh. A rigid pair on a common shaft couples two stages at the same angular speed.','Idler: ωD / ωA = NA / ND  ·  Compound: ωD / ωA = (NA / NB)(NC / ND)'],
+ hill:['Why does a low gear help on a climb?','Set a target road speed. Shift to a larger rear sprocket and compare the required pedal force with the required cadence.','At fixed speed, the same resistance requires the same wheel power. Low gearing spreads the crank work over more turns.','β = atan(grade / 100)  ·  F = Mg sin β + Crr Mg cos β  ·  Pwheel = Fv']
+};

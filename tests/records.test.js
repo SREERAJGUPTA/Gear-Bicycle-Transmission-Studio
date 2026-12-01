@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fresh,study} from '../src/physics.js';import {csv,snapshot,readRecords,writeRecords} from '../src/records.js';
+test('record survives configuration replacement, reset and storage round trip',()=>{let data;const store={getItem:()=>data,setItem:(_,v)=>{data=v}};const s=fresh('bike'),r=snapshot(s,study(s,90),'=1+1',1);s.rear=32;assert.equal(r.rear_teeth,16);assert.equal(r.road_kmh,22.68);assert.ok(writeRecords(store,[r]));assert.deepEqual(readRecords(store)[0],r);assert.match(csv([r]),/"'=1\+1"/);});
+test('storage corruption and denied persistence are recoverable',()=>{assert.deepEqual(readRecords({getItem:()=>'{'}),[]);assert.equal(writeRecords(null,[]),false);});

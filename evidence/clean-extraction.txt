@@ -1,0 +1,56 @@
+$ npm ci --offline --no-fund --no-audit
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 1 package in 257ms
+
+$ npm test
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sakura-transmission-studio@1.0.0 test
+> node --test tests/*.test.js
+
+✔ indexed sprockets match regular polygon pitch chords (0.979446ms)
+✔ all 24 indexed combinations close with identical 120-link length and seat in active plane (15.928659ms)
+✔ unsupported cassette station rejected (0.7315ms)
+✔ each nominal pitch radius and changing centre distance use a common module (1.324925ms)
+✔ the sampled flank has symmetric involutes, 1m addendum and 1.25m clearance depth (0.821322ms)
+✔ a facing tooth aligns with a gap at every mesh through long runs and reversal (0.458776ms)
+✔ compound physically separates stages on a correctly keyed shared shaft (0.254426ms)
+✔ input, driven and highlighted tooth transforms share the same analytic phase (66.229902ms)
+✔ unsupported tooth counts cannot be used to build apparent gears (0.930904ms)
+✔ tooth flank polygons have no crossing segments across a full engagement cycle (116.368009ms)
+✔ external pair 20/20 (2.175379ms)
+✔ external pair 20/40 (0.297118ms)
+✔ external pair 40/20 (0.316807ms)
+✔ idler cancels independently of its size (0.296057ms)
+✔ compound shared shaft 20:40 then 20:60 (0.279112ms)
+✔ high and low bicycles with fixed circumference (0.347233ms)
+✔ efficiency changes output torque and power only (0.207806ms)
+✔ reverse motion / static torque at zero RPM (0.412969ms)
+✔ nonfinite arguments, invalid lengths, teeth and efficiencies rejected (0.556641ms)
+✔ fixed distance work and dissipation accumulate across efficiency changes (0.384097ms)
+✔ cadence, elapsed time and chain travel independent of refresh (24.560896ms)
+✔ slow playback, pause/resume and exact single turn (0.753542ms)
+✔ climbing at same speed preserves useful power; half ratio halves torque (0.388213ms)
+✔ comparison constrains only determined quantities (0.561078ms)
+✔ supplying complementary control determines paired power (0.21687ms)
+✔ record survives configuration replacement, reset and storage round trip (3.307429ms)
+✔ storage corruption and denied persistence are recoverable (0.431847ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 405.816721
+
+$ npm run build
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sakura-transmission-studio@1.0.0 build
+> node tools/build.mjs && node tools/portable.mjs
+
+Built release-db0b865a6648 with 21 precached paths. Open dist/index.html via HTTP.
+Built portable HTML with 14 local modules.
+Clean offline installation and rebuild passed. 23 static production files and the portable HTML were byte-identical. ZIP CRC, root entry, import map, local asset and workflow checks passed.

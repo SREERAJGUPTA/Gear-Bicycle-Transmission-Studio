@@ -1,0 +1,39 @@
+
+> sakura-transmission-studio@1.0.0 test
+> node --test tests/*.test.js
+
+✔ indexed sprockets match regular polygon pitch chords (1.10501ms)
+✔ all 24 indexed combinations close with identical 120-link length and seat in active plane (15.503614ms)
+✔ unsupported cassette station rejected (0.593115ms)
+✔ each nominal pitch radius and changing centre distance use a common module (1.433595ms)
+✔ the sampled flank has symmetric involutes, 1m addendum and 1.25m clearance depth (0.468631ms)
+✔ a facing tooth aligns with a gap at every mesh through long runs and reversal (0.409203ms)
+✔ compound physically separates stages on a correctly keyed shared shaft (0.332751ms)
+✔ input, driven and highlighted tooth transforms share the same analytic phase (57.404356ms)
+✔ unsupported tooth counts cannot be used to build apparent gears (0.755234ms)
+✔ tooth flank polygons have no crossing segments across a full engagement cycle (102.722723ms)
+✔ external pair 20/20 (1.075787ms)
+✔ external pair 20/40 (0.121079ms)
+✔ external pair 40/20 (0.083874ms)
+✔ idler cancels independently of its size (0.166405ms)
+✔ compound shared shaft 20:40 then 20:60 (0.108159ms)
+✔ high and low bicycles with fixed circumference (0.186174ms)
+✔ efficiency changes output torque and power only (0.164853ms)
+✔ reverse motion / static torque at zero RPM (0.292281ms)
+✔ nonfinite arguments, invalid lengths, teeth and efficiencies rejected (0.430876ms)
+✔ fixed distance work and dissipation accumulate across efficiency changes (0.256678ms)
+✔ cadence, elapsed time and chain travel independent of refresh (11.799599ms)
+✔ slow playback, pause/resume and exact single turn (0.668977ms)
+✔ climbing at same speed preserves useful power; half ratio halves torque (0.515981ms)
+✔ comparison constrains only determined quantities (0.67056ms)
+✔ supplying complementary control determines paired power (0.160567ms)
+✔ record survives configuration replacement, reset and storage round trip (2.525766ms)
+✔ storage corruption and denied persistence are recoverable (0.330858ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.255241
